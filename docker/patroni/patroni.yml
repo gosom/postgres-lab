@@ -30,7 +30,7 @@ bootstrap:
         password_encryption: scram-sha-256
         synchronous_commit: "on"
         wal_keep_size: 128MB
-        wal_level: replica
+        wal_level: logical
 
   initdb:
     - encoding: UTF8

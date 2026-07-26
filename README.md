@@ -193,6 +193,8 @@ These missing parts are important in production. They are not included here beca
 
 ## Future labs
 
+- [Logical replication with partitioned tables](labs/logical-replication-partitions/README.md)
+
 New subfolders will demonstrate specific PostgreSQL behavior. Possible subjects are logical replication, replication slots, WAL, backup and recovery, locking, isolation levels, and performance behavior.
 
 Each lab should be small, runnable, and focused on explaining why PostgreSQL behaves in a specific way.

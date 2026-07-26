@@ -1,0 +1,22 @@
+services:
+  logical-subscriber:
+    image: postgres:18.4-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: "${POSTGRES_SUPERUSER_PASSWORD:-postgres}"
+    depends_on:
+      haproxy:
+        condition: service_healthy
+    ports:
+      - "${LOGICAL_SUBSCRIBER_PORT:-5434}:5432"
+    volumes:
+      - logical-subscriber-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  logical-subscriber-data:

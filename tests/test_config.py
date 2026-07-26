@@ -76,7 +76,7 @@ class ConfigurationTests(unittest.TestCase):
             "synchronous_node_count: 1",
             "synchronous_mode_strict: true",
             'synchronous_commit: "on"',
-            "wal_level: replica",
+            "wal_level: logical",
             "use_pg_rewind: true",
             "data-checksums",
             "etcd3:",
