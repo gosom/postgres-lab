@@ -5,6 +5,11 @@ This PostgreSQL 18 sub-lab shows which table identity logical replication uses f
 - With `publish_via_partition_root = true`, changes use the partitioned root identity. New partitions replicate without refreshing the subscription.
 - With `publish_via_partition_root = false`, changes use leaf partition identities. New partitions are already published, but the subscription must be refreshed before their rows replicate.
 
+Both examples also demonstrate two kinds of `TRUNCATE`:
+
+- Truncating the partitioned root table is replicated with both settings.
+- Truncating a leaf partition directly is not replicated with `true`, but it is replicated with `false` after the leaf is known by the subscription.
+
 PostgreSQL does not replicate DDL. Both demonstrations create every partition on the publisher and subscriber.
 
 ## Requirements

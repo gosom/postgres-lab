@@ -113,6 +113,36 @@ try:
         ORDER BY id;
         """,
     )
+
+    print("\n7. Truncate Q3 directly on the publisher.")
+    psql("publisher", "TRUNCATE orders_root_false_2026_q3;")
+    time.sleep(2)
+
+    print("\nRows on the subscriber after the leaf partition TRUNCATE:")
+    psql(
+        "subscriber",
+        """
+        SELECT tableoid::regclass AS partition, id, ordered_on, description
+        FROM orders_root_false
+        ORDER BY id;
+        """,
+    )
+    print("The Q3 row was removed because the leaf partition TRUNCATE was replicated.")
+
+    print("\n8. Truncate the partitioned table on the publisher.")
+    psql("publisher", "TRUNCATE orders_root_false;")
+    time.sleep(2)
+
+    print("\nRows on the subscriber after the root table TRUNCATE:")
+    psql(
+        "subscriber",
+        """
+        SELECT tableoid::regclass AS partition, id, ordered_on, description
+        FROM orders_root_false
+        ORDER BY id;
+        """,
+    )
+    print("All rows were removed from the subscriber.")
 finally:
     cleanup(
         "partition_root_false_sub",
